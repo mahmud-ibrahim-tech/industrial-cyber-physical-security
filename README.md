@@ -39,3 +39,7 @@ GitHub Actions runs tests on push and pull request. Build and CI need to be veri
 - tests/: automated core logic and persistence tests.
 
 Cloud deployment and machine learning are future extensions, not implemented. Do not expose this unauthenticated demo to the public internet as a security product.
+
+## Portfolio
+
+[Weitere Lernprojekte / More learning projects](https://github.com/mahmud-ibrahim-tech)
