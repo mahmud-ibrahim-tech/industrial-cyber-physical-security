@@ -10,7 +10,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run main.py
 ```
 
-Select a device and scenario, generate events, inspect alerts, filter device history, and export a CSV report. SQLite persists events locally; deleting history deletes all simulation records.
+Select a device and scenario, generate events, inspect alerts, filter device history, and export a CSV report. Dashboard events are isolated per Streamlit session, limited to 1,000 records, and are not persistent after the session ends. Clearing history affects only that session. The optional local API uses a separate SQLite store and does not expose dashboard session events.
 
 ## Tests
 ```
@@ -33,13 +33,26 @@ GitHub Actions runs tests on push and pull request. Build and CI need to be veri
 
 ## Design
 - engine.py: validated synthetic telemetry and illustrative threshold-based detection.
-- storage.py: SQLite event persistence.
-- main.py: Streamlit dashboard, charts, simulation controls and CSV export.
+- storage.py: SQLite event persistence for the separate local API.
+- main.py: Streamlit dashboard, charts, simulation controls, isolated session history and CSV export.
 - api.py: local read-only REST interface.
 - tests/: automated core logic and persistence tests.
 
-Cloud deployment and machine learning are future extensions, not implemented. Do not expose this unauthenticated demo to the public internet as a security product.
+Cloud deployment has not been verified; machine learning is a future extension. Do not expose this unauthenticated demo to the public internet as a security product.
 
 ## Portfolio
 
 [Weitere Lernprojekte / More learning projects](https://github.com/mahmud-ibrahim-tech)
+
+## Architecture
+
+```mermaid
+flowchart LR
+ A[Synthetic telemetry] --> B[Validation and detection rules]
+ B --> C[Session event history]
+ C --> D[Streamlit dashboard]
+ D --> E[CSV export]
+ F[Local SQLite store] --> G[Local REST API]
+```
+
+The dashboard and local API intentionally use separate stores. This is a learning simulation, not an industrial security product.
