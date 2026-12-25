@@ -1,7 +1,21 @@
 import pandas as pd
 import streamlit as st
 from engine import DEVICES, SCENARIOS, Reading, analyze, simulate
-from storage import save, list_events, reset
+from copy import deepcopy
+
+# Isolate public demo data per browser session; the local API retains its own SQLite store.
+def save(event):
+    events = st.session_state.setdefault('simulation_events', [])
+    events.append({'id': st.session_state.get('next_event_id', 1), **deepcopy(event)})
+    st.session_state['next_event_id'] = events[-1]['id'] + 1
+    del events[:-1000]
+
+def list_events():
+    return deepcopy(st.session_state.get('simulation_events', []))
+
+def reset():
+    st.session_state['simulation_events'] = []
+    st.session_state['next_event_id'] = 1
 
 st.set_page_config(page_title="Industrial CPS Security", page_icon="🛡️", layout="wide")
 st.title("Industrial Cyber-Physical Security")
@@ -69,10 +83,10 @@ with history:
     export["alerts"] = export["alerts"].map(lambda alerts: "; ".join(a["message"] for a in alerts))
     st.dataframe(export.sort_values("id", ascending=False), hide_index=True, use_container_width=True)
     st.download_button("Download CSV report", export.to_csv(index=False), "industrial_security_report.csv", "text/csv")
-    confirm = st.checkbox("Confirm deletion of all local simulation events")
-    if st.button("Clear database", disabled=not confirm):
+    confirm = st.checkbox("Confirm deletion of your session events")
+    if st.button("Clear session history", disabled=not confirm):
         reset()
         st.rerun()
 with architecture:
-    st.code("Synthetic devices → Python rules → SQLite event store → Dashboard / optional REST API", language="text")
+    st.code("Synthetic devices → Python rules → Session event store → Dashboard (separate local SQLite REST API)", language="text")
     st.markdown("**Operational rules:** temperature ≥ 80°C; speed > 3000 RPM.\n\n**Security rules:** failed logins ≥ 5; traffic ≥ 800 Mbps.\n\nAll thresholds are illustrative, not validated industrial limits. The platform is an educational simulator, not a production IDS, PLC or safety controller.")
