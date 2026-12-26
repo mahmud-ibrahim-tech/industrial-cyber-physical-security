@@ -29,7 +29,7 @@ Open http://127.0.0.1:8000/docs. The demo API has no authentication; keep it loc
 docker build -t industrial-security .
 docker run --rm -p 127.0.0.1:8501:8501 -v industrial-data:/app/data industrial-security
 ```
-GitHub Actions runs tests on push and pull request. Build and CI need to be verified in the target environment.
+GitHub Actions runs tests on push and pull request. The latest verified GitHub Actions run passed 14 automated tests; Docker deployment has not been independently verified.
 
 ## Design
 - engine.py: validated synthetic telemetry and illustrative threshold-based detection.
@@ -38,7 +38,12 @@ GitHub Actions runs tests on push and pull request. Build and CI need to be veri
 - api.py: local read-only REST interface.
 - tests/: automated core logic and persistence tests.
 
-Cloud deployment has not been verified; machine learning is a future extension. Do not expose this unauthenticated demo to the public internet as a security product.
+Machine learning is a future extension. Do not expose the unauthenticated local API to the public internet.
+
+## Online demo
+[Open the educational Streamlit dashboard](https://mahmud-industrial-security.streamlit.app/) — public simulation only; the unauthenticated local API is not part of this demo. The free app may sleep after inactivity.
+
+[LinkedIn project announcement](https://www.linkedin.com/feed/update/urn:li:activity:7542735803865673729/)
 
 ## Portfolio
 
