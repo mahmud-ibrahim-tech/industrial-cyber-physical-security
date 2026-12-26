@@ -1,6 +1,6 @@
 # Industrial Cyber-Physical Security
 
-Educational learning project by Mahmud Ibrahim, built with AI-assisted learning.
+Educational portfolio project by Mahmud Ibrahim.
 Synthetic industrial device telemetry and defensive event analysis. No real network scanning, machine control, production security or safety certification.
 
 ## Local setup (Windows CMD)
