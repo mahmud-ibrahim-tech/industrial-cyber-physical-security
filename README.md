@@ -8,6 +8,14 @@ Eine defensive Lernsimulation mit synthetischer Telemetrie, regelbasierter Erken
 
 [**Interaktive Demo öffnen**](https://mahmud-industrial-security.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-cyber-physical-security/actions) · [MI LAB Portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
 
+## Einblick in die Live-Demo
+
+![Screenshot der tatsächlichen Lernsimulation](docs/preview.webp)
+
+*Aufnahme der laufenden Lernanwendung im Dezember 2026, vor Aktualisierung des Logos. Alle Werte sind simuliert.*
+
+[![Automatisierte Tests](https://github.com/mahmud-ibrahim-tech/industrial-cyber-physical-security/actions/workflows/tests.yml/badge.svg)](https://github.com/mahmud-ibrahim-tech/industrial-cyber-physical-security/actions/workflows/tests.yml)
+
 ## So funktioniert das Modell
 
 ```mermaid
