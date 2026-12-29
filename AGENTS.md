@@ -10,3 +10,5 @@ This portfolio belongs to Mahmud Ibrahim and consists of non-commercial educatio
 - Keep simulations isolated from real machines, real credentials and personal information. No real network scanning, exploit, production control, safety certification or customer data. No secrets, personal contact details, identity documents, copyrighted media or private datasets in commits or reports.
 - Avoid unnecessary tracking, cookies, persistent browser storage and external embeds. Disclose infrastructure providers and review their privacy terms. Never publish a home address or private contact info without explicit approval; verify any statutory contact/imprint obligations before public or commercial release.
 - Verify dependency, test and security results; document unresolved risks and decisions in release notes. Do not promise zero legal risk. For a commercial launch, obtain a qualified legal review of licenses, brand, privacy and contractual obligations.
+
+- Maintain a text-only personal identity under Mahmud Ibrahim. Do not reintroduce logo artwork or a profile photograph into these repositories without explicit approval; historical captures are documented as such.

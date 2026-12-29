@@ -1,5 +1,3 @@
-<p align="center"><img src="https://raw.githubusercontent.com/mahmud-ibrahim-tech/mahmud-ibrahim-tech/main/docs/logo.webp" alt="Mahmud Ibrahim" width="72"></p>
-
 # Industrial Cyber-Physical Security
 
 **Wie lassen sich auffällige industrielle Messdaten nachvollziehbar als Sicherheitsereignisse einordnen?**
