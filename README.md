@@ -1,4 +1,35 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mahmud-ibrahim-tech/mahmud-ibrahim-tech/main/docs/logo.webp" alt="MI LAB" width="72"></p>
+
 # Industrial Cyber-Physical Security
+
+**Wie lassen sich auffällige industrielle Messdaten nachvollziehbar als Sicherheitsereignisse einordnen?**
+
+Eine defensive Lernsimulation mit synthetischer Telemetrie, regelbasierter Erkennung und einem Dashboard; keine echten Netzwerkangriffe.
+
+[**Interaktive Demo öffnen**](https://mahmud-industrial-security.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-cyber-physical-security/actions) · [MI LAB Portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
+
+## So funktioniert das Modell
+
+```mermaid
+flowchart LR
+  A["Synthetische Telemetrie"] --> B["Validierung und Erkennungsregeln"]
+  B --> C["Sitzungsbezogene Ereignisse"]
+  C --> D["Dashboard und Filter"]
+  D --> E["CSV-Export"]
+  F["Separate lokale SQLite-Datenbank"] --> G["Lokale REST-API"]
+```
+
+*Vereinfachtes Funktionsmodell, keine industrielle Schaltungs- oder Sicherheitsdokumentation.*
+
+## Selbst ausprobieren
+
+Ein Gerät und ein Szenario auswählen, Ereignisse erzeugen, die Warnstufe prüfen und einen Bericht als CSV exportieren. Danach Normalzustand und Auffälligkeit miteinander vergleichen.
+
+**Fragen zum Weiterlernen:** Warum kann eine Schwellenwertregel Fehlalarme auslösen? Wie unterscheidet sich synthetische Telemetrie von Daten einer realen Anlage?
+
+---
+
+## Technische Dokumentation
 
 Educational portfolio project by Mahmud Ibrahim.
 Synthetic industrial device telemetry and defensive event analysis. No real network scanning, machine control, production security or safety certification.
@@ -54,16 +85,3 @@ Explore all five independent learning simulations and interactive challenges in 
 ## Portfolio
 
 [Weitere Lernprojekte / More learning projects](https://github.com/mahmud-ibrahim-tech)
-
-## Architecture
-
-```mermaid
-flowchart LR
- A[Synthetic telemetry] --> B[Validation and detection rules]
- B --> C[Session event history]
- C --> D[Streamlit dashboard]
- D --> E[CSV export]
- F[Local SQLite store] --> G[Local REST API]
-```
-
-The dashboard and local API intentionally use separate stores. This is a learning simulation, not an industrial security product.
