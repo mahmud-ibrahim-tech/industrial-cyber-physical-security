@@ -4,3 +4,7 @@ primaryColor = "#59e1f3"
 backgroundColor = "#0b121b"
 secondaryBackgroundColor = "#142332"
 textColor = "#eef4f7"
+
+# Opt out locally; Community Cloud may override this option.
+[browser]
+gatherUsageStats = false
